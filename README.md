@@ -1,6 +1,6 @@
 # cc-inventory-api
 
-Inventory CRUD API untuk tugas individu Cloud Computing — Week 12 (Design & AWS Setup), **Track A: Cloud VM (EC2 + RDS MySQL)**.
+Inventory CRUD API untuk tugas individu Cloud Computing, Week 12 (Design & AWS Setup), **Track A: Cloud VM (EC2 + RDS MySQL)**.
 
 ## Use case
 

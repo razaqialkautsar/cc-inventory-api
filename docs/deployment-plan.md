@@ -1,6 +1,6 @@
-# Deployment Plan — Track A (EC2 + RDS MySQL)
+# Deployment Plan: Track A (EC2 + RDS MySQL)
 
-## Week 12 (sekarang) — Design & AWS setup
+## Week 12 (sekarang): Design & AWS setup
 
 1. Buat VPC `inventory-vpc` (10.0.0.0/16) dengan wizard "VPC and more": 2 AZ, 2 public subnet, 2 private subnet, tanpa NAT gateway.
 2. Buat security group:
