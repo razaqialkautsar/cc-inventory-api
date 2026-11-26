@@ -7,11 +7,22 @@
    - `inventory-ec2-sg`: inbound 22 (IP developer), 3000 (0.0.0.0/0).
    - `inventory-rds-sg`: inbound 3306 dari `inventory-ec2-sg` saja.
 3. Buat DB subnet group `inventory-db-subnet-group` berisi 2 private subnet.
-4. Buat RDS MySQL `inventory-db` (db.t3.micro, 20 GiB, Single-AZ, public access No, initial DB `inventorydb`).
-5. Launch EC2 `inventory-api-server` (Amazon Linux 2023, t3.micro) di public subnet, key pair `vockey`, IAM instance profile `LabInstanceProfile`.
-6. SSH ke EC2, install `nodejs`, `git`, `mariadb105`.
-7. Tes konektivitas EC2 → RDS dengan `mysql -h <endpoint> -u admin -p`, buat tabel `items`.
-8. Clone repo ke EC2, isi `.env`, jalankan `npm start`, tes `/health` dan endpoint CRUD.
+4. Buat RDS MySQL `inventory-db` (MySQL 8.4, db.t4g.micro, 20 GiB gp2, Single-AZ, public access No, enkripsi dimatikan karena sandbox tidak memberi akses KMS, initial DB `inventorydb`, password master auto-generate).
+5. Launch EC2 `inventory-api-server` (Amazon Linux 2023, t3.micro, EBS gp2 8 GiB) di public subnet dengan auto-assign public IP, key pair `vockey`, instance profile `LabInstanceProfile`. User data: `dnf update -y` lalu `dnf install -y nodejs git mariadb105` (Node 18).
+6. Connect ke EC2 lewat Session Manager (paket sudah terpasang dari user data).
+7. Tes konektivitas EC2 → RDS: `read -rsp "DB_PASSWORD: " DB_PASSWORD; export DB_PASSWORD`, lalu `MYSQL_PWD="$DB_PASSWORD" mysql -h <endpoint> -u admin`, buat tabel `items`.
+8. Clone repo ke EC2, isi `DB_HOST` di `.env` (tanpa password), jalankan dengan password dari env var: `nohup npm start > app.log 2>&1 &`, tes `/health` dan endpoint CRUD.
+
+## Hasil deployment Week 12
+
+Tanggal: 26 Nov 2026, AWS Academy Cloud Foundations Sandbox (us-east-1).
+
+- `mysql` dari EC2 ke RDS berhasil (`SHOW DATABASES`, `CREATE TABLE`, `DESCRIBE items`).
+- Tes CRUD dengan curl di localhost EC2 lulus.
+- `GET /health` dan `GET /items` berhasil dari browser lewat IP publik EC2.
+- Resource sandbox sudah terhapus otomatis setelah session berakhir.
+
+Bukti: [evidence/](evidence/README.md).
 
 ## Tahap berikutnya (rencana)
 
