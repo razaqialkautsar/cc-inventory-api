@@ -1,95 +1,87 @@
 <mxfile host="app.diagrams.net">
   <diagram id="arch" name="Arsitektur Track A">
-    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="800" math="0" shadow="0">
+    <mxGraphModel dx="2544" dy="667" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="800" math="0" shadow="0">
       <root>
-        <mxCell id="0"/>
-        <mxCell id="1" parent="0"/>
-
-        <mxCell id="title" value="&lt;b&gt;Arsitektur Track A — Inventory API (EC2 + RDS MySQL)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5A6B86&quot;&gt;Database cuma bisa diakses dari EC2, bukan dari internet&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;" vertex="1" parent="1">
-          <mxGeometry x="40" y="0" width="700" height="40" as="geometry"/>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;" value="&lt;b&gt;Arsitektur Track A: Inventory API (EC2 + RDS MySQL)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5A6B86&quot;&gt;Database cuma bisa diakses dari EC2, bukan dari internet&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="700" x="40" as="geometry" />
         </mxCell>
-
-        <mxCell id="users" value="User&lt;br&gt;(browser / curl)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#232F3E;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.users;" vertex="1" parent="1">
-          <mxGeometry x="40" y="290" width="60" height="60" as="geometry"/>
+        <mxCell id="users" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#232F3E;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.users;" value="User&lt;br&gt;(browser / curl)" vertex="1">
+          <mxGeometry height="60" width="60" x="40" y="290" as="geometry" />
         </mxCell>
-        <mxCell id="dev" value="Developer&lt;br&gt;(SSH dari My IP)" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#232F3E;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.user;" vertex="1" parent="1">
-          <mxGeometry x="45" y="470" width="50" height="50" as="geometry"/>
+        <mxCell id="dev" parent="1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#232F3E;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.user;" value="Developer&lt;br&gt;(Session Manager; SSH cadangan dari My IP)" vertex="1">
+          <mxGeometry height="50" width="50" x="45" y="470" as="geometry" />
         </mxCell>
-
-        <mxCell id="cloud" value="AWS Cloud (AWS Academy lab environment)" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#232F3E;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#232F3E;dashed=0;" vertex="1" parent="1">
-          <mxGeometry x="160" y="60" width="1000" height="620" as="geometry"/>
+        <mxCell id="cloud" parent="1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#232F3E;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#232F3E;dashed=0;" value="AWS Cloud (AWS Academy lab environment)" vertex="1">
+          <mxGeometry height="620" width="1000" x="160" y="60" as="geometry" />
         </mxCell>
-
-        <mxCell id="region" value="Region us-east-1 (N. Virginia)" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#00A4A6;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=1;" vertex="1" parent="cloud">
-          <mxGeometry x="20" y="40" width="960" height="560" as="geometry"/>
+        <mxCell id="region" parent="cloud" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#00A4A6;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=1;" value="Region us-east-1 (N. Virginia)" vertex="1">
+          <mxGeometry height="560" width="960" x="20" y="40" as="geometry" />
         </mxCell>
-
-        <mxCell id="vpc" value="VPC inventory-vpc (10.0.0.0/16) — tanpa NAT gateway" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc2;strokeColor=#8C4FFF;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#8C4FFF;dashed=0;" vertex="1" parent="region">
-          <mxGeometry x="60" y="50" width="860" height="480" as="geometry"/>
+        <mxCell id="vpc" parent="region" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc2;strokeColor=#8C4FFF;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#8C4FFF;dashed=0;" value="VPC inventory-vpc (10.0.0.0/16) — tanpa NAT gateway" vertex="1">
+          <mxGeometry height="480" width="860" x="60" y="50" as="geometry" />
         </mxCell>
-
-        <mxCell id="igw" value="Internet&lt;br&gt;gateway" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.internet_gateway;labelBackgroundColor=#ffffff;" vertex="1" parent="region">
-          <mxGeometry x="36" y="205" width="48" height="48" as="geometry"/>
+        <mxCell id="az1" parent="vpc" style="fillColor=none;strokeColor=#147EBA;dashed=1;verticalAlign=top;fontStyle=0;fontColor=#147EBA;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;" value="Availability Zone us-east-1a" vertex="1">
+          <mxGeometry height="420" width="360" x="60" y="40" as="geometry" />
         </mxCell>
-
-        <mxCell id="az1" value="Availability Zone us-east-1a" style="fillColor=none;strokeColor=#147EBA;dashed=1;verticalAlign=top;fontStyle=0;fontColor=#147EBA;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="vpc">
-          <mxGeometry x="60" y="40" width="360" height="420" as="geometry"/>
+        <mxCell id="pub1" parent="az1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#7AA116;fillColor=#F2F6E8;verticalAlign=top;align=left;spacingLeft=30;fontColor=#248814;dashed=0;" value="Public subnet 1 (10.0.0.0/20)" vertex="1">
+          <mxGeometry height="170" width="320" x="20" y="40" as="geometry" />
         </mxCell>
-        <mxCell id="az2" value="Availability Zone us-east-1b" style="fillColor=none;strokeColor=#147EBA;dashed=1;verticalAlign=top;fontStyle=0;fontColor=#147EBA;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="vpc">
-          <mxGeometry x="460" y="40" width="360" height="420" as="geometry"/>
+        <mxCell id="sgec2" parent="pub1" style="fillColor=none;strokeColor=#DD3522;verticalAlign=top;fontStyle=0;fontColor=#DD3522;whiteSpace=wrap;html=1;fontSize=11;container=1;collapsible=0;recursiveResize=0;" value="SG inventory-ec2-sg&lt;br&gt;in: 22 dari My IP · 3000 dari 0.0.0.0/0" vertex="1">
+          <mxGeometry height="115" width="280" x="20" y="40" as="geometry" />
         </mxCell>
-
-        <mxCell id="pub1" value="Public subnet 1 (10.0.0.0/20)" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#7AA116;fillColor=#F2F6E8;verticalAlign=top;align=left;spacingLeft=30;fontColor=#248814;dashed=0;" vertex="1" parent="az1">
-          <mxGeometry x="20" y="40" width="320" height="170" as="geometry"/>
+        <mxCell id="ec2" parent="sgec2" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=none;dashed=0;verticalLabelPosition=middle;labelPosition=right;verticalAlign=middle;align=left;spacingLeft=6;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.instance2;" value="&lt;b&gt;EC2 inventory-api-server&lt;/b&gt;&lt;br&gt;Node.js + Express, port 3000&lt;br&gt;t3.micro · Amazon Linux 2023 · EBS gp2&lt;br&gt;IAM: LabInstanceProfile&lt;br&gt;Akses admin: Session Manager" vertex="1">
+          <mxGeometry height="48" width="48" x="20" y="45" as="geometry" />
         </mxCell>
-        <mxCell id="sgec2" value="SG inventory-ec2-sg&lt;br&gt;in: 22 dari My IP · 3000 dari 0.0.0.0/0" style="fillColor=none;strokeColor=#DD3522;verticalAlign=top;fontStyle=0;fontColor=#DD3522;whiteSpace=wrap;html=1;fontSize=11;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="pub1">
-          <mxGeometry x="20" y="40" width="280" height="115" as="geometry"/>
+        <mxCell id="priv1" parent="az1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#00A4A6;fillColor=#E6F6F7;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=0;" value="Private subnet 1 (10.0.128.0/20)" vertex="1">
+          <mxGeometry height="170" width="320" x="20" y="235" as="geometry" />
         </mxCell>
-        <mxCell id="ec2" value="&lt;b&gt;EC2 inventory-api-server&lt;/b&gt;&lt;br&gt;Node.js + Express, port 3000&lt;br&gt;t3.micro · Amazon Linux 2023 · EBS gp2&lt;br&gt;IAM: LabInstanceProfile&lt;br&gt;Akses admin: Session Manager" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=none;dashed=0;verticalLabelPosition=middle;labelPosition=right;verticalAlign=middle;align=left;spacingLeft=6;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.instance2;" vertex="1" parent="sgec2">
-          <mxGeometry x="20" y="45" width="48" height="48" as="geometry"/>
+        <mxCell id="sgrds" parent="priv1" style="fillColor=none;strokeColor=#DD3522;verticalAlign=top;fontStyle=0;fontColor=#DD3522;whiteSpace=wrap;html=1;fontSize=11;container=1;collapsible=0;recursiveResize=0;" value="SG inventory-rds-sg&lt;br&gt;in: 3306 hanya dari inventory-ec2-sg" vertex="1">
+          <mxGeometry height="115" width="280" x="20" y="40" as="geometry" />
         </mxCell>
-
-        <mxCell id="priv1" value="Private subnet 1 (10.0.128.0/20)" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#00A4A6;fillColor=#E6F6F7;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=0;" vertex="1" parent="az1">
-          <mxGeometry x="20" y="235" width="320" height="170" as="geometry"/>
+        <mxCell id="rds" parent="sgrds" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#C925D1;strokeColor=none;dashed=0;verticalLabelPosition=middle;labelPosition=right;verticalAlign=middle;align=left;spacingLeft=6;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.rds_mysql_instance;" value="&lt;b&gt;RDS MySQL inventory-db&lt;/b&gt;&lt;br&gt;MySQL 8.4 · db.t4g.micro · 20 GiB gp2&lt;br&gt;DB inventorydb, tabel items&lt;br&gt;Single-AZ · Public access: No" vertex="1">
+          <mxGeometry height="48" width="48" x="20" y="45" as="geometry" />
         </mxCell>
-        <mxCell id="sgrds" value="SG inventory-rds-sg&lt;br&gt;in: 3306 hanya dari inventory-ec2-sg" style="fillColor=none;strokeColor=#DD3522;verticalAlign=top;fontStyle=0;fontColor=#DD3522;whiteSpace=wrap;html=1;fontSize=11;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="priv1">
-          <mxGeometry x="20" y="40" width="280" height="115" as="geometry"/>
+        <mxCell id="az2" parent="vpc" style="fillColor=none;strokeColor=#147EBA;dashed=1;verticalAlign=top;fontStyle=0;fontColor=#147EBA;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;" value="Availability Zone us-east-1b" vertex="1">
+          <mxGeometry height="420" width="360" x="460" y="40" as="geometry" />
         </mxCell>
-        <mxCell id="rds" value="&lt;b&gt;RDS MySQL inventory-db&lt;/b&gt;&lt;br&gt;MySQL 8.4 · db.t4g.micro · 20 GiB gp2&lt;br&gt;DB inventorydb, tabel items&lt;br&gt;Single-AZ · Public access: No" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#C925D1;strokeColor=none;dashed=0;verticalLabelPosition=middle;labelPosition=right;verticalAlign=middle;align=left;spacingLeft=6;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.rds_mysql_instance;" vertex="1" parent="sgrds">
-          <mxGeometry x="20" y="45" width="48" height="48" as="geometry"/>
+        <mxCell id="pub2" parent="az2" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#7AA116;fillColor=#F2F6E8;verticalAlign=top;align=left;spacingLeft=30;fontColor=#248814;dashed=0;" value="Public subnet 2 (10.0.16.0/20)" vertex="1">
+          <mxGeometry height="170" width="320" x="20" y="40" as="geometry" />
         </mxCell>
-
-        <mxCell id="pub2" value="Public subnet 2 (10.0.16.0/20)" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#7AA116;fillColor=#F2F6E8;verticalAlign=top;align=left;spacingLeft=30;fontColor=#248814;dashed=0;" vertex="1" parent="az2">
-          <mxGeometry x="20" y="40" width="320" height="170" as="geometry"/>
+        <mxCell id="pub2note" parent="pub2" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#5A6B86;" value="Cadangan (belum dipakai)" vertex="1">
+          <mxGeometry height="30" width="240" x="40" y="70" as="geometry" />
         </mxCell>
-        <mxCell id="pub2note" value="Cadangan (belum dipakai)" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#5A6B86;" vertex="1" parent="pub2">
-          <mxGeometry x="40" y="70" width="240" height="30" as="geometry"/>
+        <mxCell id="priv2" parent="az2" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#00A4A6;fillColor=#E6F6F7;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=0;" value="Private subnet 2 (10.0.144.0/20)" vertex="1">
+          <mxGeometry height="170" width="320" x="20" y="235" as="geometry" />
         </mxCell>
-
-        <mxCell id="priv2" value="Private subnet 2 (10.0.144.0/20)" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=0;container=1;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#00A4A6;fillColor=#E6F6F7;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=0;" vertex="1" parent="az2">
-          <mxGeometry x="20" y="235" width="320" height="170" as="geometry"/>
+        <mxCell id="priv2note" parent="priv2" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#5A6B86;" value="Bagian dari DB subnet group&lt;br&gt;inventory-db-subnet-group&lt;br&gt;(syarat RDS: minimal 2 AZ)" vertex="1">
+          <mxGeometry height="60" width="240" x="40" y="60" as="geometry" />
         </mxCell>
-        <mxCell id="priv2note" value="Bagian dari DB subnet group&lt;br&gt;inventory-db-subnet-group&lt;br&gt;(syarat RDS: minimal 2 AZ)" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#5A6B86;" vertex="1" parent="priv2">
-          <mxGeometry x="40" y="60" width="240" height="60" as="geometry"/>
+        <mxCell id="igw" parent="region" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.internet_gateway;labelBackgroundColor=#ffffff;" value="Internet&lt;br&gt;gateway" vertex="1">
+          <mxGeometry height="48" width="48" x="36" y="205" as="geometry" />
         </mxCell>
-
-        <mxCell id="e1" value="HTTP :3000" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#232F3E;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="users" target="igw">
-          <mxGeometry relative="1" as="geometry"/>
+        <mxCell id="e1" edge="1" parent="1" source="users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#232F3E;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" target="igw" value="HTTP :3000">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e2" value="SSH :22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#232F3E;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;entryX=0;entryY=0.8;entryDx=0;entryDy=0;" edge="1" parent="1" source="dev" target="igw">
-          <mxGeometry relative="1" as="geometry"/>
+        <mxCell id="e2" edge="1" parent="1" source="dev" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#232F3E;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;entryX=0;entryY=0.8;entryDx=0;entryDy=0;" target="igw" value="SSH :22 (cadangan, My IP)">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#232F3E;strokeWidth=1.5;fontSize=11;" edge="1" parent="1" source="igw" target="ec2">
-          <mxGeometry relative="1" as="geometry"/>
+        <mxCell id="e3" edge="1" parent="1" source="igw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#232F3E;strokeWidth=1.5;fontSize=11;" target="ec2" value="">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e4" value="MySQL :3306" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#C925D1;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ec2" target="rds">
-          <mxGeometry x="-0.33" relative="1" as="geometry">
-            <mxPoint x="42" y="0" as="offset"/>
+        <mxCell id="e4" edge="1" parent="1" source="ec2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#C925D1;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;" target="rds" value="MySQL :3306">
+          <mxGeometry relative="1" x="-0.33" as="geometry">
+            <mxPoint x="42" as="offset" />
           </mxGeometry>
         </mxCell>
-
-        <mxCell id="legend" value="&lt;b&gt;Keamanan&lt;/b&gt;&lt;br&gt;• RDS di subnet private, Public access: No, tidak ada NAT gateway&lt;br&gt;• Port 3306 hanya terbuka untuk SG EC2; SSH hanya dari IP developer&lt;br&gt;• IAM: EC2 pakai LabInstanceProfile (LabRole) bawaan AWS Academy&lt;br&gt;• Kredensial DB di file .env di server, tidak di-commit ke Git" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#F8F9FA;strokeColor=#AAB7B8;arcSize=4;" vertex="1" parent="1">
-          <mxGeometry x="160" y="700" width="560" height="100" as="geometry"/>
+        <mxCell id="e5" edge="1" parent="1" source="dev" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#232F3E;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;" target="igw" value="Session Manager (HTTPS, via IAM LabRole)">
+          <mxGeometry relative="1" x="-0.5349" y="45" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#F8F9FA;strokeColor=#AAB7B8;arcSize=4;" value="&lt;b&gt;Keamanan&lt;/b&gt;&lt;br&gt;• RDS di subnet private, Public access: No, tidak ada NAT gateway&lt;br&gt;• Port 3306 hanya terbuka untuk SG EC2; SSH hanya dari IP developer&lt;br&gt;• IAM: EC2 pakai LabInstanceProfile (LabRole) bawaan AWS Academy&lt;br&gt;• Password DB lewat environment variable DB_PASSWORD, tidak disimpan di file maupun Git" vertex="1">
+          <mxGeometry height="100" width="560" x="160" y="700" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

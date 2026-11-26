@@ -15,4 +15,4 @@ Screenshot dari AWS Academy Cloud Foundations Sandbox (us-east-1), 26 Nov 2026.
 | `10b-browser-items-public-ip.jpg` | `GET /items` dari browser lewat IP publik EC2 |
 | `11-crud-test-curl.jpg` | Tes CRUD dengan curl di localhost EC2 |
 
-Catatan: screenshot 01, 08, dan 12 belum ditambahkan.
+Catatan: screenshot 01 dan 08 tidak disertakan di repo. Screenshot 12 (halaman commits GitHub) diambil setelah push dan ada di laporan PDF.
