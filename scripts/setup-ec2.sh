@@ -7,6 +7,7 @@
 #
 # Bisa dijalankan ulang untuk update kode (git pull + restart).
 # Konfigurasi DB hanya ditanya sekali; untuk mengganti: sudo RECONFIGURE=1 bash setup-ec2.sh
+# Non-interaktif (misalnya lewat SSM Run Command): isi DB_HOST, DB_USER, DB_PASSWORD di environment.
 #
 # Yang dilakukan:
 #   1. Install nodejs, git, mariadb105 (client mysql)
@@ -68,11 +69,18 @@ step "5/6 Konfigurasi database"
 if [ -f "$ENV_FILE" ] && [ "${RECONFIGURE:-0}" != "1" ]; then
   echo "Pakai konfigurasi yang sudah ada di $ENV_FILE (RECONFIGURE=1 untuk mengganti)"
 else
-  read -rp "Endpoint RDS (contoh inventory-db.xxxx.us-east-1.rds.amazonaws.com): " DB_HOST
-  read -rp "User DB [admin]: " DB_USER
+  # Mode non-interaktif: DB_HOST, DB_USER, DB_PASSWORD boleh diisi lewat environment
+  if [ -z "${DB_HOST:-}" ]; then
+    read -rp "Endpoint RDS (contoh inventory-db.xxxx.us-east-1.rds.amazonaws.com): " DB_HOST
+  fi
+  if [ -z "${DB_USER:-}" ]; then
+    read -rp "User DB [admin]: " DB_USER
+  fi
   DB_USER="${DB_USER:-admin}"
-  read -rsp "Password DB (tidak ditampilkan): " DB_PASSWORD
-  echo
+  if [ -z "${DB_PASSWORD:-}" ]; then
+    read -rsp "Password DB (tidak ditampilkan): " DB_PASSWORD
+    echo
+  fi
   DB_NAME="${DB_NAME:-inventorydb}"
 
   echo "Tes koneksi TLS ke RDS..."
