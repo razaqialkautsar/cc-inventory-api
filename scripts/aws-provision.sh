@@ -19,6 +19,8 @@ STATE_FILE="${STATE_FILE:-$(dirname "$DB_PASSWORD_FILE")/.aws-state}"
 REPO_RAW="${REPO_RAW:-https://raw.githubusercontent.com/razaqialkautsar/cc-inventory-api/main}"
 
 aws_() { "$AWS" --region "$REGION" "$@" | tr -d '\r'; }
+# aws.exe di Windows tidak mengerti path /tmp Git Bash, jadi ubah ke path Windows kalau perlu
+fpath() { if command -v cygpath >/dev/null 2>&1; then cygpath -m "$1"; else echo "$1"; fi; }
 log() { echo "[$(date '+%H:%M:%S')] $*"; }
 save() { echo "$1=$2" >> "$STATE_FILE"; }
 tag() { echo "ResourceType=$1,Tags=[{Key=Name,Value=$2},{Key=Project,Value=cc-inventory-api}]"; }
@@ -110,7 +112,7 @@ INSTANCE=$(aws_ ec2 run-instances --image-id "$AMI" --instance-type t3.micro \
   --iam-instance-profile Name=LabInstanceProfile \
   --block-device-mappings 'DeviceName=/dev/xvda,Ebs={VolumeSize=8,VolumeType=gp2,DeleteOnTermination=true}' \
   --metadata-options HttpTokens=required,HttpEndpoint=enabled \
-  --user-data "file://$USER_DATA" \
+  --user-data "file://$(fpath "$USER_DATA")" \
   --tag-specifications "$(tag instance inventory-api-server)" "$(tag volume inventory-api-server-root)" \
   --query 'Instances[0].InstanceId' --output text)
 rm -f "$USER_DATA"
@@ -146,9 +148,9 @@ node -e '
     "DB_HOST=" + host + " DB_USER=admin DB_PASSWORD=" + pw + " bash /tmp/setup-ec2.sh",
   ];
   require("fs").writeFileSync(out, JSON.stringify({ commands: cmd }));
-' "$DB_PASSWORD_FILE" "$RDS_ENDPOINT" "$REPO_RAW" "$PARAMS"
+' "$DB_PASSWORD_FILE" "$RDS_ENDPOINT" "$REPO_RAW" "$(fpath "$PARAMS")"
 CMD_ID=$(aws_ ssm send-command --instance-ids "$INSTANCE" --document-name AWS-RunShellScript \
-  --comment "setup inventory-api" --parameters "file://$PARAMS" --query Command.CommandId --output text)
+  --comment "setup inventory-api" --parameters "file://$(fpath "$PARAMS")" --query Command.CommandId --output text)
 rm -f "$PARAMS"
 for _ in $(seq 1 60); do
   ST=$(aws_ ssm get-command-invocation --command-id "$CMD_ID" --instance-id "$INSTANCE" --query Status --output text 2>/dev/null || echo Pending)
