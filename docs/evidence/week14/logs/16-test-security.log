@@ -1,0 +1,53 @@
+== Uji keamanan Inventory API ==
+API   : http://54.221.79.53:3000
+RDS   : inventory-db.cfjjotatimb1.us-east-1.rds.amazonaws.com
+Waktu : 2026-12-09 18:51:50 UTC
+
+-- 1. API publik --
+  GET /health -> 200
+  [PASS] API bisa diakses dari internet di port 3000
+
+-- 2. DNS endpoint RDS --
+  inventory-db.cfjjotatimb1.us-east-1.rds.amazonaws.com -> 10.0.133.243
+  [PASS] Endpoint RDS resolve ke IP privat 10.0.0.0/16
+
+-- 3-4. Port dari internet --
+  inventory-db.cfjjotatimb1.us-east-1.rds.amazonaws.com:3306 -> closed (timeout)
+  [PASS] RDS port 3306 tidak bisa diakses dari internet
+  54.221.79.53:3306 -> closed (timeout)
+  [PASS] EC2 port 3306 tertutup
+  54.221.79.53:22 -> closed (timeout)
+  [PASS] EC2 port 22 (SSH) tertutup, akses admin lewat Session Manager
+
+-- 5. Header HTTP --
+  HTTP/1.1 200 OK
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'none'
+  Referrer-Policy: no-referrer
+  Content-Type: application/json; charset=utf-8
+  Content-Length: 2
+  ETag: W/"2-l9Fw4VUO7kr8CvBlt4zaMCqXZ0w"
+  Date: Wed, 09 Dec 2026 18:52:07 GMT
+  Connection: keep-alive
+  Keep-Alive: timeout=5
+  [PASS] Tidak ada header X-Powered-By
+  [PASS] Ada X-Content-Type-Options: nosniff
+
+-- 6. Kebocoran detail error --
+  POST /items {"name": "rusak" -> {"message":"body JSON tidak valid"}
+  [PASS] Respons tidak membocorkan detail internal (POST /items)
+  GET /items/abc -> {"message":"id harus bilangan bulat positif"}
+  [PASS] Respons tidak membocorkan detail internal (GET /items/abc)
+  GET /items/1%27%20OR%20%271%27=%271 -> {"message":"id harus bilangan bulat positif"}
+  [PASS] Respons tidak membocorkan detail internal (GET /items/1%27%20OR%20%271%27=%271)
+  POST /items {"name":123} -> {"message":"name harus berupa teks"}
+  [PASS] Respons tidak membocorkan detail internal (POST /items)
+
+-- 7. Kredensial di repo --
+  [PASS] .env tidak ada di Git
+  [PASS] Tidak ada file .pem/.ppk di Git
+  [PASS] Tidak ada kredensial di file yang di-commit
+  [PASS] Tidak ada kredensial di seluruh riwayat commit
+
+== Hasil: 15 PASS, 0 FAIL ==

@@ -1,0 +1,25 @@
+{
+    "InstanceType": "t3.micro",
+    "ImageId": "ami-03131b864b200af53",
+    "KeyName": null,
+    "IamInstanceProfile": "arn:aws:iam::657783353187:instance-profile/LabInstanceProfile",
+    "SubnetId": "subnet-0609c36ee2844b7c0",
+    "PublicIp": "54.221.79.53",
+    "PrivateIp": "10.0.2.55",
+    "SecurityGroups": [
+        {
+            "GroupId": "sg-0d6dfeab757b6df33",
+            "GroupName": "inventory-ec2-sg"
+        }
+    ],
+    "IMDS": "required",
+    "RootVolume": "vol-0a727b7fca9f548d1",
+    "State": "running"
+}
+[
+    {
+        "Size": 8,
+        "Type": "gp2",
+        "Encrypted": false
+    }
+]

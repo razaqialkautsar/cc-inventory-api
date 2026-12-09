@@ -1,0 +1,41 @@
+[
+    {
+        "Name": "inventory-rds-sg",
+        "Inbound": [
+            {
+                "IpProtocol": "tcp",
+                "FromPort": 3306,
+                "ToPort": 3306,
+                "UserIdGroupPairs": [
+                    {
+                        "Description": "Hanya dari inventory-ec2-sg",
+                        "UserId": "657783353187",
+                        "GroupId": "sg-0d6dfeab757b6df33"
+                    }
+                ],
+                "IpRanges": [],
+                "Ipv6Ranges": [],
+                "PrefixListIds": []
+            }
+        ]
+    },
+    {
+        "Name": "inventory-ec2-sg",
+        "Inbound": [
+            {
+                "IpProtocol": "tcp",
+                "FromPort": 3000,
+                "ToPort": 3000,
+                "UserIdGroupPairs": [],
+                "IpRanges": [
+                    {
+                        "Description": "API publik",
+                        "CidrIp": "0.0.0.0/0"
+                    }
+                ],
+                "Ipv6Ranges": [],
+                "PrefixListIds": []
+            }
+        ]
+    }
+]

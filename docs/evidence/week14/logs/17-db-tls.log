@@ -1,0 +1,23 @@
+-- Koneksi dengan TLS (verifikasi sertifikat RDS):
++---------------+---------+
+| Variable_name | Value   |
++---------------+---------+
+| Ssl_version   | TLSv1.3 |
++---------------+---------+
++---------------+------------------------+
+| Variable_name | Value                  |
++---------------+------------------------+
+| Ssl_cipher    | TLS_AES_256_GCM_SHA384 |
++---------------+------------------------+
++--------------------------+
+| require_secure_transport |
++--------------------------+
+|                        0 |
++--------------------------+
+
+-- Koneksi TANPA TLS (seharusnya ditolak kalau require_secure_transport = 1):
+hasil
+koneksi plaintext diterima
+[INFO] Koneksi plaintext masih diizinkan server
+
+[SSM Success]

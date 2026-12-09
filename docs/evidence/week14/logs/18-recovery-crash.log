@@ -1,0 +1,27 @@
+[18:59:26] Service inventory-api aktif, PID 29510, /health 200
+[18:59:26] kill -9 29510 (simulasi aplikasi crash)
+[18:59:26] /health -> 000
+[18:59:27] /health -> 000
+[18:59:28] /health -> 000
+[18:59:29] /health -> 000
+[18:59:30] /health -> 200
+
+● inventory-api.service - Inventory API (Express + RDS MySQL)
+     Loaded: loaded (/etc/systemd/system/inventory-api.service; enabled; preset: disabled)
+     Active: active (running) since Wed 2026-12-09 18:59:29 UTC; 886ms ago
+   Main PID: 29842 (node)
+      Tasks: 11 (limit: 1060)
+
+Log service 1 menit terakhir:
+Dec 09 18:59:26 ip-10-0-2-55.ec2.internal node[29510]: GET /health 200 3ms
+Dec 09 18:59:26 ip-10-0-2-55.ec2.internal systemd[1]: inventory-api.service: Main process exited, code=killed, status=9/KILL
+Dec 09 18:59:26 ip-10-0-2-55.ec2.internal systemd[1]: inventory-api.service: Failed with result 'signal'.
+Dec 09 18:59:29 ip-10-0-2-55.ec2.internal systemd[1]: inventory-api.service: Scheduled restart job, restart counter is at 1.
+Dec 09 18:59:29 ip-10-0-2-55.ec2.internal systemd[1]: Stopped inventory-api.service - Inventory API (Express + RDS MySQL).
+Dec 09 18:59:29 ip-10-0-2-55.ec2.internal systemd[1]: Started inventory-api.service - Inventory API (Express + RDS MySQL).
+Dec 09 18:59:29 ip-10-0-2-55.ec2.internal node[29842]: Inventory API jalan di port 3000 (koneksi DB TLS)
+Dec 09 18:59:30 ip-10-0-2-55.ec2.internal node[29842]: GET /health 200 12ms
+
+[PASS] Pulih otomatis dalam 4 detik (PID 29510 -> 29842)
+
+[SSM Success]

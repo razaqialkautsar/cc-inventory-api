@@ -1,0 +1,21 @@
+{
+    "Engine": "mysql",
+    "Version": "8.4.13",
+    "Class": "db.t4g.micro",
+    "StorageGiB": 20,
+    "StorageType": "gp2",
+    "MultiAZ": false,
+    "PubliclyAccessible": false,
+    "StorageEncrypted": false,
+    "SubnetGroup": "inventory-db-subnet-group",
+    "Subnets": [
+        "subnet-022d149b35ef9418e",
+        "subnet-08270638f264c0d03"
+    ],
+    "SecurityGroups": [
+        "sg-0fe4a98d0b2af87dd"
+    ],
+    "BackupRetentionDays": 1,
+    "Endpoint": "inventory-db.cfjjotatimb1.us-east-1.rds.amazonaws.com",
+    "Status": "available"
+}

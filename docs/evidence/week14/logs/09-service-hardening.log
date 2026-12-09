@@ -1,0 +1,30 @@
+● inventory-api.service - Inventory API (Express + RDS MySQL)
+     Loaded: loaded (/etc/systemd/system/inventory-api.service; enabled; preset: disabled)
+     Active: active (running) since Wed 2026-12-09 18:50:53 UTC; 7min ago
+   Main PID: 29510 (node)
+      Tasks: 11 (limit: 1060)
+     Memory: 25.0M
+        CPU: 530ms
+     CGroup: /system.slice/inventory-api.service
+             └─29510 /usr/bin/node app.js
+USER         PID CMD
+invento+   29510 /usr/bin/node app.js
+total 12
+-rw-------. 1 root root  205 Dec  9 18:50 inventory-api.env
+-rw-r--r--. 1 root root 4576 Dec  9 18:50 rds-ca-bundle.pem
+uid=993(inventory) gid=993(inventory) groups=993(inventory)
+inventory:x:993:993::/opt/inventory-api:/sbin/nologin
+drwxr-xr-x. 8 root root 16384 Dec  9 18:50 /opt/inventory-api
+Dec 09 18:50:53 ip-10-0-2-55.ec2.internal node[29510]: Inventory API jalan di port 3000 (koneksi DB TLS)
+
+--- stderr:
+++ systemctl status inventory-api --no-pager
+++ head -n 9
+++ ps -o user,pid,cmd -C node
+++ ls -l /etc/inventory-api/
+++ id inventory
+++ getent passwd inventory
+++ ls -ld /opt/inventory-api
+++ journalctl -u inventory-api --no-pager
+++ grep -m2 'Inventory API jalan'
+[SSM Success]

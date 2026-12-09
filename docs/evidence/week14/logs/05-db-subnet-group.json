@@ -1,0 +1,13 @@
+{
+    "Name": "inventory-db-subnet-group",
+    "Subnets": [
+        {
+            "Id": "subnet-022d149b35ef9418e",
+            "AZ": "us-east-1b"
+        },
+        {
+            "Id": "subnet-08270638f264c0d03",
+            "AZ": "us-east-1a"
+        }
+    ]
+}

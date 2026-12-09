@@ -1,0 +1,89 @@
+== Uji fungsional Inventory API ==
+Target : http://54.221.79.53:3000
+Waktu  : 2026-12-09 18:51:35 UTC
+
+-- Health check --
+
+> GET /health
+< 200 {"status":"ok","db":"connected","db_time":"2026-12-09T18:51:36.000Z","db_name":"inventorydb"}
+  [PASS] GET /health -> 200 dan db connected
+
+-- CRUD --
+
+> POST /items  {"name":"Multimeter Digital","category":"elektronik","quantity":5,"location":"Lab 2"}
+< 201 {"id":1,"name":"Multimeter Digital","category":"elektronik","quantity":5,"location":"Lab 2","created_at":"2026-12-09T18:51:37.000Z"}
+  [PASS] POST /items -> 201
+  id baru: 1
+
+> GET /items
+< 200 [{"id":1,"name":"Multimeter Digital","category":"elektronik","quantity":5,"location":"Lab 2","created_at":"2026-12-09T18:51:37.000Z"}]
+  [PASS] GET /items -> 200 dan memuat item baru
+
+> GET /items/1
+< 200 {"id":1,"name":"Multimeter Digital","category":"elektronik","quantity":5,"location":"Lab 2","created_at":"2026-12-09T18:51:37.000Z"}
+  [PASS] GET /items/1 -> 200
+
+> PUT /items/1  {"quantity":7,"location":"Gudang"}
+< 200 {"id":1,"name":"Multimeter Digital","category":"elektronik","quantity":7,"location":"Gudang","created_at":"2026-12-09T18:51:37.000Z"}
+  [PASS] PUT /items/1 -> 200 dan quantity berubah
+  [PASS] PUT parsial: name tetap
+
+> DELETE /items/1
+< 200 {"message":"item 1 dihapus"}
+  [PASS] DELETE /items/1 -> 200
+
+> GET /items/1
+< 404 {"message":"item tidak ditemukan"}
+  [PASS] GET item yang sudah dihapus -> 404
+
+-- Validasi input dan error handling --
+
+> POST /items  {"category":"elektronik"}
+< 400 {"message":"name wajib diisi"}
+  [PASS] POST tanpa name -> 400
+
+> POST /items  {"name":"Kabel","quantity":-3}
+< 400 {"message":"quantity harus bilangan bulat 0 sampai 1000000"}
+  [PASS] POST quantity negatif -> 400
+
+> POST /items  {"name":"Kabel","quantity":"banyak"}
+< 400 {"message":"quantity harus bilangan bulat 0 sampai 1000000"}
+  [PASS] POST quantity bukan angka -> 400
+
+> POST /items  {"name":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+< 400 {"message":"name maksimal 100 karakter"}
+  [PASS] POST name lebih dari 100 karakter -> 400
+
+> POST /items  {"name": "rusak"
+< 400 {"message":"body JSON tidak valid"}
+  [PASS] POST JSON rusak -> 400 JSON (tanpa stack trace)
+
+> GET /items/abc
+< 400 {"message":"id harus bilangan bulat positif"}
+  [PASS] GET /items/abc -> 400
+
+> GET /items/1%20OR%201=1
+< 400 {"message":"id harus bilangan bulat positif"}
+  [PASS] GET /items/1 OR 1=1 (SQL injection) -> 400
+
+> GET /items/2147483000
+< 404 {"message":"item tidak ditemukan"}
+  [PASS] GET id yang tidak ada -> 404
+
+> PUT /items/2147483000  {"quantity":1}
+< 404 {"message":"item tidak ditemukan"}
+  [PASS] PUT id yang tidak ada -> 404
+
+> PUT /items/1  {}
+< 400 {"message":"kirim minimal satu field: name, category, quantity, location"}
+  [PASS] PUT tanpa field -> 400
+
+> DELETE /items/2147483000
+< 404 {"message":"item tidak ditemukan"}
+  [PASS] DELETE id yang tidak ada -> 404
+
+> GET /tidak-ada
+< 404 {"message":"endpoint tidak ditemukan"}
+  [PASS] Endpoint tidak dikenal -> 404 JSON
+
+== Hasil: 20 PASS, 0 FAIL ==

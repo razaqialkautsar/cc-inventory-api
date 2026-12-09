@@ -1,0 +1,7 @@
+[19:00:23] aws rds reboot-db-instance --db-instance-identifier inventory-db
+rebooting
+[19:01:30] RDS available lagi
+### P3: data setelah reboot RDS
+[2026-12-09 19:02:02 UTC] GET /items/2 (diharapkan name=persist-20261209185938)
+< 200 {"id":2,"name":"persist-20261209185938","category":"uji-persistensi","quantity":42,"location":"RDS","created_at":"2026-12-09T18:59:39.000Z"}
+[PASS] Data masih utuh setelah gangguan

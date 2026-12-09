@@ -1,0 +1,18 @@
+### P1: data tetap ada setelah restart service
+[2026-12-09 18:59:38 UTC] POST /items {"name":"persist-20261209185938","category":"uji-persistensi","quantity":42,"location":"RDS"}
+< 201 {"id":2,"name":"persist-20261209185938","category":"uji-persistensi","quantity":42,"location":"RDS","created_at":"2026-12-09T18:59:39.000Z"}
+[OK] Item penanda dibuat: id=2 name=persist-20261209185938 (disimpan di C:/Users/hp/AppData/Local/Temp/claude/s/166202510760/scratchpad/aws/.persistence-marker)
+Sekarang lakukan gangguan, lalu jalankan: bash scripts/test-persistence.sh verify http://54.221.79.53:3000
+
+[EC2] sudo systemctl restart inventory-api
+active
+Dec 09 18:59:42 ip-10-0-2-55.ec2.internal systemd[1]: inventory-api.service: Deactivated successfully.
+Dec 09 18:59:42 ip-10-0-2-55.ec2.internal systemd[1]: Stopped inventory-api.service - Inventory API (Express + RDS MySQL).
+Dec 09 18:59:42 ip-10-0-2-55.ec2.internal systemd[1]: Started inventory-api.service - Inventory API (Express + RDS MySQL).
+Dec 09 18:59:42 ip-10-0-2-55.ec2.internal node[29932]: Inventory API jalan di port 3000 (koneksi DB TLS)
+
+[SSM Success]
+
+[2026-12-09 18:59:53 UTC] GET /items/2 (diharapkan name=persist-20261209185938)
+< 200 {"id":2,"name":"persist-20261209185938","category":"uji-persistensi","quantity":42,"location":"RDS","created_at":"2026-12-09T18:59:39.000Z"}
+[PASS] Data masih utuh setelah gangguan

@@ -1,0 +1,30 @@
+[19:02:42] aws ec2 reboot-instances --instance-ids i-095b3b0c5e8878125
+[19:03:15] /health 200 lagi
+
+### Cek service setelah boot (SSM)
+Boot terakhir : 2026-12-09 19:03:01
+Uptime        : up 0 minutes
+Enabled       : enabled
+Active        : active
+
+Log service sejak boot:
+Dec 09 19:03:07 ip-10-0-2-55.ec2.internal systemd[1]: Started inventory-api.service - Inventory API (Express + RDS MySQL).
+Dec 09 19:03:08 ip-10-0-2-55.ec2.internal node[1885]: Inventory API jalan di port 3000 (koneksi DB TLS)
+Dec 09 19:03:09 ip-10-0-2-55.ec2.internal node[1885]: GET /health 200 178ms
+Dec 09 19:03:09 ip-10-0-2-55.ec2.internal node[1885]: GET /health 200 2ms
+Dec 09 19:03:09 ip-10-0-2-55.ec2.internal node[1885]: GET /health 200 1ms
+Dec 09 19:03:12 ip-10-0-2-55.ec2.internal node[1885]: GET /health 200 2ms
+Dec 09 19:03:12 ip-10-0-2-55.ec2.internal node[1885]: GET /health 200 2ms
+Dec 09 19:03:15 ip-10-0-2-55.ec2.internal node[1885]: GET /health 200 2ms
+Dec 09 19:03:15 ip-10-0-2-55.ec2.internal node[1885]: GET /health 200 2ms
+Dec 09 19:03:15 ip-10-0-2-55.ec2.internal node[1885]: GET /health 200 2ms
+
+/health -> 200
+[PASS] Service hidup otomatis setelah reboot
+
+[SSM Success]
+
+### P2: data setelah reboot EC2
+[2026-12-09 19:03:45 UTC] GET /items/2 (diharapkan name=persist-20261209185938)
+< 200 {"id":2,"name":"persist-20261209185938","category":"uji-persistensi","quantity":42,"location":"RDS","created_at":"2026-12-09T18:59:39.000Z"}
+[PASS] Data masih utuh setelah gangguan

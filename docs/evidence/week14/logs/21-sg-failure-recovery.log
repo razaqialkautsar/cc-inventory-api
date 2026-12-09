@@ -1,0 +1,24 @@
+[19:04:11] Hapus inbound rule 3306 dari inventory-rds-sg
+True
+[19:04:14] [EC2] systemctl restart inventory-api (memaksa koneksi DB baru)
+is-active: active
+Dec 09 19:04:41 ip-10-0-2-55.ec2.internal node[2057]: Gagal konek ke database: ETIMEDOUT connect ETIMEDOUT
+Dec 09 19:04:41 ip-10-0-2-55.ec2.internal systemd[1]: inventory-api.service: Main process exited, code=exited, status=1/FAILURE
+Dec 09 19:04:44 ip-10-0-2-55.ec2.internal systemd[1]: inventory-api.service: Scheduled restart job, restart counter is at 2.
+Dec 09 19:04:44 ip-10-0-2-55.ec2.internal systemd[1]: Started inventory-api.service - Inventory API (Express + RDS MySQL).
+Dec 09 19:04:54 ip-10-0-2-55.ec2.internal node[2127]: Gagal konek ke database: ETIMEDOUT connect ETIMEDOUT
+Dec 09 19:04:54 ip-10-0-2-55.ec2.internal systemd[1]: inventory-api.service: Main process exited, code=exited, status=1/FAILURE
+Dec 09 19:04:57 ip-10-0-2-55.ec2.internal systemd[1]: inventory-api.service: Scheduled restart job, restart counter is at 3.
+Dec 09 19:04:57 ip-10-0-2-55.ec2.internal systemd[1]: Started inventory-api.service - Inventory API (Express + RDS MySQL).
+
+[SSM Success]
+[19:05:04] /health -> 000
+[19:05:07] Kembalikan inbound rule 3306 dari inventory-ec2-sg
+True
+[19:05:13] /health -> 200
+{"status":"ok","db":"connected","db_time":"2026-12-09T19:05:13.000Z","db_name":"inventorydb"}
+Dec 09 19:05:13 ip-10-0-2-55.ec2.internal node[2159]: GET /health 200 1ms
+Dec 09 19:05:15 ip-10-0-2-55.ec2.internal node[2159]: GET /health 200 3ms
+Dec 09 19:05:15 ip-10-0-2-55.ec2.internal node[2159]: GET /health 200 47ms
+
+[SSM Success]
