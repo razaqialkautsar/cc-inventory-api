@@ -1,0 +1,34 @@
+[Unit]
+Description=Inventory API (Express + RDS MySQL)
+After=network-online.target
+Wants=network-online.target
+# Terus coba start ulang walau gagal berkali-kali (misal RDS belum siap saat boot)
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=inventory
+Group=inventory
+WorkingDirectory=/opt/inventory-api
+# Konfigurasi dan password DB, hanya bisa dibaca root (chmod 600), tidak ada di Git
+EnvironmentFile=/etc/inventory-api/inventory-api.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node app.js
+Restart=always
+RestartSec=3
+TimeoutStopSec=15
+
+# Hardening: proses tidak bisa menulis ke sistem dan tidak bisa menaikkan hak akses
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target
