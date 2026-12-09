@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: Integration test (Node ${{ matrix.node }}, MySQL 8.4)
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 22]
+
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+          MYSQL_DATABASE: inventorydb
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1"
+          --health-interval 5s --health-timeout 5s --health-retries 30
+
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_USER: root
+      DB_NAME: inventorydb
+      PORT: 3000
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Syntax check
+        run: |
+          node --check app.js
+          for f in scripts/*.sh; do bash -n "$f"; done
+
+      - name: Start API
+        run: |
+          nohup node app.js > app.log 2>&1 &
+          for i in $(seq 1 30); do curl -fs http://localhost:3000/health && exit 0; sleep 1; done
+          cat app.log; exit 1
+
+      - name: Functional test
+        run: bash scripts/test-api.sh http://localhost:3000
+
+      - name: Persistence test (restart API)
+        run: |
+          bash scripts/test-persistence.sh create http://localhost:3000
+          pkill -f "node app.js"
+          nohup node app.js >> app.log 2>&1 &
+          for i in $(seq 1 30); do curl -fs http://localhost:3000/health >/dev/null && break; sleep 1; done
+          bash scripts/test-persistence.sh verify http://localhost:3000
+
+      - name: API log
+        if: always()
+        run: cat app.log
