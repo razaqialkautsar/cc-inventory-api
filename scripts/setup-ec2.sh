@@ -18,6 +18,8 @@
 #   6. Pasang dan nyalakan service systemd inventory-api, lalu cek /health
 
 set -euo pipefail
+# SSM Run Command berjalan tanpa HOME; git butuh HOME untuk config
+export HOME="${HOME:-/root}"
 
 REPO_URL="${REPO_URL:-https://github.com/razaqialkautsar/cc-inventory-api.git}"
 BRANCH="${BRANCH:-main}"

@@ -144,6 +144,7 @@ node -e '
   const pw = require("fs").readFileSync(pwFile, "utf8").trim();
   const cmd = [
     "set -e",
+    "export HOME=/root",
     "curl -fsSL " + raw + "/scripts/setup-ec2.sh -o /tmp/setup-ec2.sh",
     "DB_HOST=" + host + " DB_USER=admin DB_PASSWORD=" + pw + " bash /tmp/setup-ec2.sh",
   ];
