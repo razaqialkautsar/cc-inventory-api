@@ -1,10 +1,15 @@
 {
   "name": "cc-inventory-api",
-  "version": "0.1.0",
-  "description": "Inventory CRUD API on AWS EC2 + RDS MySQL (Cloud Computing Week 12, Track A)",
+  "version": "1.0.0",
+  "description": "Inventory CRUD API on AWS EC2 + RDS MySQL (Cloud Computing, Track A)",
   "main": "app.js",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
-    "start": "node app.js"
+    "start": "node app.js",
+    "test": "bash scripts/test-api.sh",
+    "test:persistence": "bash scripts/test-persistence.sh"
   },
   "dependencies": {
     "dotenv": "^16.4.5",
