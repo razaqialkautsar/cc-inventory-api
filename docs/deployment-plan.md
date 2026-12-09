@@ -1,6 +1,8 @@
 # Deployment Plan: Track A (EC2 + RDS MySQL)
 
-## Week 12 (sekarang): Design & AWS setup
+Dokumen ini adalah rencana dan hasil Week 12. Panduan deployment akhir (as-built Week 14) ada di [deployment-guide.md](deployment-guide.md).
+
+## Week 12: Design & AWS setup
 
 1. Buat VPC `inventory-vpc` (10.0.0.0/16) dengan wizard "VPC and more": 2 AZ, 2 public subnet, 2 private subnet, tanpa NAT gateway.
 2. Buat security group:
@@ -22,7 +24,7 @@ Tanggal: 26 Nov 2026, AWS Academy Cloud Foundations Sandbox (us-east-1).
 - `GET /health` dan `GET /items` berhasil dari browser lewat IP publik EC2.
 - Resource sandbox sudah terhapus otomatis setelah session berakhir.
 
-Bukti: [evidence/](evidence/README.md).
+Bukti: [evidence/week12/](evidence/README.md#week-12-desain-dan-setup-awal).
 
 ## Tahap berikutnya (rencana)
 
