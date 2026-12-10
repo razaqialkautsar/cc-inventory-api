@@ -18,24 +18,30 @@ Di laptop, jalankan dari root repo memakai Git Bash. Di EC2, skrip ada di `/opt/
 
 ## Matriks uji
 
-| ID | Kategori | Skenario | Hasil yang diharapkan | Bukti | Hasil AWS |
+| ID | Kategori | Skenario | Hasil yang diharapkan | Bukti | Hasil AWS (9 Des 2026) |
 | --- | --- | --- | --- | --- | --- |
-| F1 | Fungsional | `test-api.sh` dari laptop ke IP publik | 20/20 PASS | 12, log 12 | |
-| F2 | Fungsional | `GET /health` dan `GET /items` dari browser | 200, db connected | 10, 11 | |
-| P1 | Persistensi | Restart service aplikasi | Item penanda masih ada | 13 | |
-| P2 | Persistensi | Reboot EC2 | Item penanda masih ada | 14 | |
-| P3 | Persistensi | Reboot RDS | Item penanda masih ada | 19 | |
-| P4 | Persistensi | Query langsung ke tabel di RDS | Data dari API ada di RDS | 15 | |
-| S1 | Keamanan | `test-security.sh` dari laptop | 15/15 PASS | 16, log 16 | |
-| S2 | Keamanan | Koneksi ke RDS dengan dan tanpa TLS | TLS aktif, plaintext ditolak | 17 | |
-| S3 | Keamanan | Konfigurasi SG, RDS, EC2, service | Sesuai desain least privilege | 03 sampai 07, 09 | |
-| R1 | Recovery | Proses Node di-kill paksa | systemd menyalakan ulang dalam beberapa detik | 18 | |
-| R2 | Recovery | Reboot EC2 | Service hidup otomatis setelah boot | 14 | |
-| R3 | Recovery | Reboot RDS (database down) | API membalas 503 tanpa crash, lalu pulih sendiri | 19, 20, log 19 | |
-| R4 | Recovery | Akses jaringan EC2 ke RDS diputus (rule SG dihapus) | Service gagal start dan terus dicoba, pulih saat rule dikembalikan | 21 | |
-| C1 | Otomatis | GitHub Actions (Node 18 dan 22, MySQL 8.4) | Semua job hijau | 22 | |
+| F1 | Fungsional | `test-api.sh` dari laptop ke IP publik | 20/20 PASS | `logs/12-test-api.log` | **PASS**, 20/20 |
+| F2 | Fungsional | `GET /health` dan `GET /items` dari browser | 200, db connected | `10-browser-health.jpg`, `11-browser-items.jpg` | **PASS** |
+| P1 | Persistensi | Restart service aplikasi | Item penanda masih ada | `logs/13-persistence-restart.log` | **PASS**, item id 2 utuh |
+| P2 | Persistensi | Reboot EC2 | Item penanda masih ada | `logs/14-ec2-reboot.log` | **PASS** |
+| P3 | Persistensi | Reboot RDS | Item penanda masih ada | `logs/19-rds-reboot-action.log` | **PASS** |
+| P4 | Persistensi | Query langsung ke tabel di RDS | Data dari API ada di RDS | `logs/15-db-query-items.log` | **PASS** |
+| S1 | Keamanan | `test-security.sh` dari laptop | 15/15 PASS | `logs/16-test-security.log` | **PASS**, 15/15 |
+| S2 | Keamanan | Koneksi aplikasi ke RDS memakai TLS | TLS aktif dengan verifikasi sertifikat | `logs/17-db-tls.log`, `logs/09-service-hardening.log` | **PASS sebagian**: TLSv1.3 `TLS_AES_256_GCM_SHA384`, sertifikat diverifikasi. Server belum menolak plaintext (`require_secure_transport = 0`, lihat catatan) |
+| S3 | Keamanan | Konfigurasi SG, RDS, EC2, service | Sesuai desain least privilege | `02` sampai `07b` (jpg), `logs/03-04`, `05`, `06`, `07`, `09` | **PASS** |
+| R1 | Recovery | Proses Node di-kill paksa | systemd menyalakan ulang dalam beberapa detik | `logs/18-recovery-crash.log` | **PASS**, pulih 4 detik |
+| R2 | Recovery | Reboot EC2 | Service hidup otomatis setelah boot | `logs/14-ec2-reboot.log`, `logs/14-ec2-reboot-watch.log` | **PASS**, API tidak menjawab sekitar 25 detik, lalu 200 tanpa campur tangan |
+| R3 | Recovery | Reboot RDS (database down) | API membalas 503 tanpa crash, lalu pulih sendiri | `logs/19-rds-reboot-watch.log`, `logs/20-rds-events.log` | **PASS**, 503 sekitar 14 detik, pulih tanpa restart aplikasi |
+| R4 | Recovery | Akses jaringan EC2 ke RDS diputus (rule SG dihapus) | Service gagal start dan terus dicoba, pulih saat rule dikembalikan | `logs/21-sg-failure-recovery.log` | **PASS**, `ETIMEDOUT` dan restart berulang, 200 lagi 6 detik setelah rule dikembalikan |
+| C1 | Otomatis | GitHub Actions (Node 18 dan 22, MySQL 8.4) | Semua job hijau | tab Actions di GitHub | **PASS** |
 
-Kolom "Hasil AWS" diisi setelah pengujian di AWS.
+Nama file di kolom Bukti relatif terhadap `docs/evidence/week14/`.
+
+### Catatan hasil
+
+- **S2:** sandbox menolak perubahan DB parameter group, jadi RDS memakai parameter group default dan `require_secure_transport` tetap 0. Aplikasi tetap selalu konek lewat TLS 1.3 dengan verifikasi sertifikat CA RDS (`rejectUnauthorized: true`), dan port 3306 hanya bisa dicapai dari `inventory-ec2-sg`. Yang belum terpenuhi adalah penolakan di sisi server untuk klien yang tidak memakai TLS. Di akun non-sandbox, cukup pasang parameter group dengan `require_secure_transport = 1`.
+- **R2:** reboot dilakukan dengan `aws ec2 reboot-instances`, sehingga IP publik tidak berubah.
+- **R3, R4:** reboot RDS dan perubahan rule SG dijalankan lewat AWS CLI (`aws rds reboot-db-instance`, `aws ec2 revoke/authorize-security-group-ingress`), bukan Console. Efeknya sama.
 
 ## Langkah pengujian
 
@@ -93,9 +99,8 @@ sudo bash /opt/inventory-api/scripts/db-query.sh tls
 
 Diharapkan:
 
-- `Ssl_cipher` terisi
-- `require_secure_transport = 1`
-- Koneksi `--skip-ssl` ditolak
+- `Ssl_version` dan `Ssl_cipher` terisi
+- Kalau parameter group bisa diubah: `require_secure_transport = 1` dan koneksi `--skip-ssl` ditolak. Di sandbox nilainya tetap 0 (lihat catatan hasil S2)
 
 Log service juga menunjukkan `koneksi DB TLS`.
 
@@ -104,7 +109,7 @@ Log service juga menunjukkan `koneksi DB TLS`.
 Screenshot:
 
 - Inbound rule kedua SG
-- RDS (Public access No, parameter group)
+- RDS (Public access No, subnet group private)
 - EC2 (tanpa key pair, IAM role)
 
 Lalu di EC2:

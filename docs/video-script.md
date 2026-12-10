@@ -1,76 +1,70 @@
-# Naskah Video Demo (target 4 menit 30 detik)
+# Naskah Video Demo
 
-Batas video 3 sampai 5 menit. Rekam setelah semua resource berjalan dan sebelum cleanup. Siapkan tab browser dan terminal terlebih dahulu supaya tidak ada waktu terbuang:
+Video: `544958_RazaqiAlkautsar_demo.mp4` (3 menit 36 detik, 1080p), dilampirkan di paket pengumpulan. Video disusun dari rekaman Session Manager, screenshot AWS Console, dan log asli pengujian 9 Des 2026, dengan subtitle di bagian bawah. Subtitle yang sama tersedia sebagai file `.srt`.
 
-- Tab 1: diagram `docs/architecture.png`
-- Tab 2: AWS Console VPC (resource map)
-- Tab 3: EC2 → Security Groups
-- Tab 4: RDS → `inventory-db`
-- Tab 5: EC2 → `inventory-api-server`
-- Tab 6: `http://<public-ip>:3000/health`
-- Terminal Git Bash di root repo
-- Session Manager sudah terbuka di tab lain
+Narasi direkam dengan suara sendiri, membaca subtitle di bawah ini sambil video diputar.
 
-Narasi boleh diubah sesuai gaya bicara sendiri. Kunci tiap bagian ada di kolom "Poin wajib".
+## Alur
 
-| Waktu | Tampilan | Poin wajib |
-| --- | --- | --- |
-| 0:00 sampai 0:20 | Wajah atau slide judul | Nama, NIU, judul proyek, Track A EC2 + RDS |
-| 0:20 sampai 1:05 | Diagram arsitektur | Alur request, pemisahan subnet, alasan desain |
-| 1:05 sampai 2:05 | AWS Console | VPC, SG, RDS, EC2 as-built |
-| 2:05 sampai 3:05 | Browser dan terminal | Aplikasi berfungsi: CRUD dan uji otomatis |
-| 3:05 sampai 4:05 | Session Manager dan terminal | Persistensi, keamanan, recovery |
-| 4:05 sampai 4:30 | Diagram atau README | Trade-off, cleanup, penutup |
+| Waktu | Tampilan |
+| --- | --- |
+| 0:00 | Judul: nama, NIU, judul proyek |
+| 0:06 | Diagram arsitektur as-built |
+| 0:30 | AWS Console: lab, VPC resource map, security group, RDS, EC2 |
+| 1:22 | Session Manager: service systemd, `/health`, CRUD dan validasi dengan curl |
+| 2:07 | Uji otomatis: fungsional 20/20, keamanan 15/15, TLS |
+| 2:38 | Uji failure: kill proses, reboot RDS, reboot EC2, rule SG dihapus |
+| 3:20 | Data tetap ada, cleanup, penutup |
 
-## 0:00 Pembuka
+## Pembuka (dibacakan di kartu judul)
 
-> Halo, saya [nama], NIU [NIU]. Ini demo proyek Cloud Computing Track A: Inventory API, REST API untuk mencatat inventaris barang, di-deploy di AWS memakai EC2 dan RDS MySQL.
+> Halo, saya Razaqi Alkautsar, NIU 544958. Ini demo proyek Cloud Computing Track A: Inventory API, REST API inventaris barang yang di-deploy di AWS dengan EC2 dan RDS MySQL.
 
-## 0:20 Arsitektur
+## Narasi per subtitle
 
-Tunjuk komponen di diagram sambil bicara.
+| Mulai | Teks |
+| --- | --- |
+| 0:06 | Arsitekturnya: satu VPC di region us-east-1 dengan subnet publik dan privat di dua AZ. |
+| 0:10 | Pengguna mengakses API lewat internet gateway ke EC2 di port 3000. |
+| 0:15 | RDS MySQL ada di subnet privat dan hanya bisa diakses dari EC2. |
+| 0:20 | Tidak ada NAT gateway dan tidak ada SSH. |
+| 0:25 | Admin masuk lewat Session Manager memakai IAM role bawaan lab. |
+| 0:30 | Semua resource dibuat di AWS Academy Cloud Foundations Sandbox. |
+| 0:36 | Resource map inventory-vpc: 2 subnet publik, 2 subnet privat, 1 internet gateway. |
+| 0:41 | Subnet privat tidak punya rute ke internet. |
+| 0:46 | Security group EC2 hanya membuka port 3000. Port 22 tidak dibuka. |
+| 0:54 | Security group RDS: port 3306 hanya menerima koneksi dari security group EC2. |
+| 1:02 | RDS MySQL 8.4.13, db.t4g.micro, storage 20 GiB gp2, Single-AZ. |
+| 1:07 | Enkripsi at rest tidak aktif karena KMS tidak tersedia di sandbox. |
+| 1:12 | EC2 t3.micro dengan Amazon Linux 2023 di subnet publik. |
+| 1:17 | IMDSv2 wajib, tanpa key pair, memakai LabRole untuk Session Manager. |
+| 1:22 | Untuk administrasi, aku masuk ke EC2 lewat SSM Session Manager. |
+| 1:28 | Aplikasi berjalan sebagai service systemd dan aktif otomatis saat boot. |
+| 1:36 | Dari browser, GET /health menjawab status ok dan database terhubung. |
+| 1:43 | Create: POST /items menyimpan Arduino Uno ke RDS. |
+| 1:47 | Read: GET /items menampilkan data yang baru disimpan. |
+| 1:52 | Update: PUT /items/3 mengubah quantity menjadi 7. |
+| 1:56 | Validasi: quantity negatif ditolak dengan pesan error yang jelas. |
+| 2:01 | Delete: item 3 dihapus, lalu GET mengembalikan 404. |
+| 2:07 | Uji fungsional otomatis dari laptop: 20 skenario, semuanya PASS. |
+| 2:12 | Termasuk input tidak valid dan percobaan SQL injection. |
+| 2:17 | Uji keamanan: 15 cek, semuanya PASS. |
+| 2:20 | RDS resolve ke IP privat, port 3306 dan 22 tertutup dari internet. |
+| 2:24 | Tidak ada kredensial di file maupun riwayat Git. |
+| 2:28 | Koneksi aplikasi ke RDS memakai TLS 1.3 dengan verifikasi sertifikat. |
+| 2:33 | Server belum memaksa TLS karena sandbox menolak perubahan parameter group. |
+| 2:38 | Uji failure pertama: proses Node dimatikan paksa dengan kill -9. |
+| 2:43 | systemd menyalakannya lagi dan API pulih dalam 4 detik. |
+| 2:49 | Uji failure kedua: RDS di-reboot. |
+| 2:54 | /health sempat 503 sekitar 14 detik, lalu pulih sendiri dan data tetap utuh. |
+| 2:59 | Uji failure ketiga: EC2 di-reboot. |
+| 3:04 | Service naik otomatis setelah boot dan data di RDS tetap ada. |
+| 3:09 | Uji failure keempat: rule 3306 di security group RDS dihapus. |
+| 3:12 | Aplikasi gagal konek, systemd terus mencoba ulang. |
+| 3:16 | Setelah rule dikembalikan, API pulih dalam 6 detik. |
+| 3:20 | Data uji id 2 masih ada setelah restart service, reboot RDS, dan reboot EC2. |
+| 3:28 | Setelah demo, semua resource dihapus sesuai langkah cleanup di README. |
 
-> Request dari user masuk lewat internet gateway ke EC2 di subnet public, port 3000. Di EC2 berjalan Node.js Express sebagai service systemd. Datanya disimpan di RDS MySQL 8.4 yang ada di subnet private. RDS tidak punya akses publik, tidak ada NAT gateway, dan security group-nya hanya menerima port 3306 dari security group EC2. Koneksi aplikasi ke database wajib TLS.
->
-> Saya memisahkan aplikasi dan database supaya data tetap aman walaupun server aplikasi mati atau diganti. Untuk admin saya pakai Session Manager, jadi port SSH sama sekali tidak dibuka.
+## Penutup
 
-## 1:05 Walkthrough AWS Console
-
-Klik cepat, masing-masing sekitar 10 detik:
-
-1. **VPC resource map:** "VPC dengan 2 AZ, 2 subnet public, 2 subnet private, tanpa NAT gateway."
-2. **SG `inventory-ec2-sg`:** "Inbound hanya port 3000, tidak ada port 22."
-3. **SG `inventory-rds-sg`:** "Port 3306, source-nya security group EC2, bukan alamat IP."
-4. **RDS `inventory-db`, tab Connectivity:** "MySQL 8.4, db.t4g.micro, Publicly accessible No, di DB subnet group private."
-5. **RDS tab Configuration, parameter group:** "`require_secure_transport` bernilai 1, jadi koneksi tanpa TLS ditolak. Ini pengganti enkripsi at rest yang tidak bisa dipakai karena sandbox tidak memberi akses KMS."
-6. **EC2 `inventory-api-server`:** "t3.micro, tanpa key pair, IAM role LabInstanceProfile untuk Session Manager."
-
-## 2:05 Aplikasi berfungsi
-
-1. Browser: buka `/health`. "Health check menunjukkan aplikasi terhubung ke database."
-2. Terminal laptop: `bash scripts/test-api.sh http://<public-ip>:3000`
-   > Skrip ini menguji semua endpoint: create, read, update, delete, plus validasi input. Misalnya quantity negatif ditolak 400, JSON rusak ditolak tanpa stack trace, dan percobaan SQL injection di parameter id ditolak.
-3. Scroll ke ringkasan: "20 PASS, 0 FAIL."
-4. Browser: buka `/items`.
-
-## 3:05 Persistensi, keamanan, recovery
-
-1. **Recovery (Session Manager):** `sudo bash /opt/inventory-api/scripts/test-recovery.sh crash`
-   > Saya matikan paksa proses Node. systemd langsung menyalakannya lagi, pulih dalam beberapa detik dengan PID baru.
-2. **Persistensi:** `sudo bash /opt/inventory-api/scripts/db-query.sh items`
-   > Data yang dibuat lewat API benar-benar tersimpan di RDS. Saya juga sudah menguji reboot EC2 dan reboot RDS, dan datanya tetap ada. Buktinya ada di folder evidence.
-3. **Keamanan (laptop):** tampilkan hasil `bash scripts/test-security.sh ...` yang sudah dijalankan sebelumnya (scroll cepat).
-   > Dari internet, endpoint RDS hanya resolve ke IP privat, port 3306 dan 22 tertutup, error tidak membocorkan detail, dan tidak ada kredensial di repo maupun riwayat Git.
-4. Sebut skenario reboot RDS:
-   > Saat RDS di-reboot, health check berubah ke 503 tanpa aplikasi crash, lalu kembali 200 sendiri begitu database hidup.
-
-## 4:05 Trade-off dan penutup
-
-> Trade-off utamanya: saya pakai Single-AZ dan satu EC2 tanpa load balancer untuk menekan biaya, sekitar 26 dolar per bulan kalau jalan terus. Konsekuensinya ada downtime singkat saat database reboot. Untuk produksi, langkah berikutnya adalah ALB dengan HTTPS, Auto Scaling di 2 AZ, RDS Multi-AZ, dan Secrets Manager. Setelah rekaman ini, semua resource saya hapus sesuai langkah cleanup di README. Terima kasih.
-
-## Checklist sebelum upload
-
-- [ ] Durasi 3 sampai 5 menit
-- [ ] Tidak ada password, endpoint lengkap dengan kredensial, atau token yang terlihat di layar (password RDS jangan pernah ditampilkan)
-- [ ] Suara jelas, teks di layar terbaca (zoom browser 125% kalau perlu)
-- [ ] Link video diatur bisa dilihat siapa saja yang punya link
+> Trade-off utamanya: Single-AZ dan satu EC2 tanpa load balancer untuk menekan biaya, sekitar 26 dolar per bulan kalau jalan terus. Konsekuensinya ada downtime singkat saat database reboot. Untuk produksi, langkah berikutnya adalah ALB dengan HTTPS, Auto Scaling di 2 AZ, RDS Multi-AZ, dan Secrets Manager. Terima kasih.

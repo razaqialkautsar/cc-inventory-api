@@ -74,13 +74,16 @@ Dokumen ini menjelaskan alasan pemilihan setiap komponen, alternatif yang dipert
   - Password RDS di-generate otomatis oleh AWS dan dimasukkan sekali saat setup.
   - Password disimpan di `/etc/inventory-api/inventory-api.env` (pemilik root, `chmod 600`) dan dibaca systemd sebelum menurunkan hak ke user aplikasi.
   - Tidak pernah ada di Git, dokumen, atau command line.
-- **Alternatif:** AWS Secrets Manager atau SSM Parameter Store SecureString dengan rotasi otomatis. Ini pilihan ideal untuk produksi, tapi bergantung pada KMS dan izin IAM yang dibatasi di sandbox (enkripsi KMS untuk RDS saja ditolak).
+- **Alternatif:** AWS Secrets Manager atau SSM Parameter Store SecureString dengan rotasi otomatis. Ini pilihan ideal untuk produksi, tapi akses Secrets Manager ditolak di sandbox, dan KMS juga tidak tersedia (enkripsi KMS untuk RDS saja ditolak).
+- **Saat deploy dengan `aws-provision.sh`:** password dikirim ke EC2 sebagai parameter SSM Run Command. Password tidak muncul di Git atau di output skrip, tapi tercatat di riwayat Run Command akun lab. Ini diterima karena akunnya sementara dan dihapus setelah pengujian.
 - **Konsekuensi:** rotasi password manual. Siapa pun yang punya root di EC2 bisa membaca password. Mitigasinya: root hanya bisa dicapai lewat Session Manager yang dikendalikan IAM.
 
 ### 7. Enkripsi: in-transit wajib, at-rest tidak tersedia
 
 - Enkripsi at rest RDS memerlukan KMS, yang tidak bisa dipakai di sandbox.
-- **Kompensasinya:** parameter group dengan `require_secure_transport = 1`, sehingga RDS menolak koneksi tanpa TLS. Aplikasi memverifikasi sertifikat server dengan CA bundle resmi RDS (`rejectUnauthorized: true`).
+- **Rencana kompensasi:** parameter group dengan `require_secure_transport = 1`, sehingga RDS menolak koneksi tanpa TLS.
+- **As-built:** sandbox menolak perubahan parameter group, jadi RDS memakai parameter group default (`require_secure_transport = 0`). TLS dipaksa dari sisi aplikasi: `mysql2` selalu memakai TLS dan memverifikasi sertifikat server dengan CA bundle resmi RDS (`rejectUnauthorized: true`). Uji S2 mencatat TLSv1.3 dengan `TLS_AES_256_GCM_SHA384`.
+- **Risiko yang tersisa:** klien lain yang tidak memakai TLS masih diterima server. Risikonya kecil karena port 3306 hanya terbuka untuk `inventory-ec2-sg`.
 - **Trade-off:** sedikit overhead handshake TLS, tidak signifikan untuk pool 5 koneksi.
 
 ### 8. Ketahanan proses: systemd
@@ -109,7 +112,7 @@ Dokumen ini menjelaskan alasan pemilihan setiap komponen, alternatif yang dipert
 | Pilar | Penerapan |
 | --- | --- |
 | Operational excellence | Setup satu skrip yang idempoten, log terpusat di journald, uji otomatis di GitHub Actions, panduan deploy dan cleanup tertulis |
-| Security | Subnet private untuk DB, SG berbasis referensi, tanpa port 22, Session Manager, TLS wajib, user non-root, rahasia di luar Git, validasi input, header keamanan |
+| Security | Subnet private untuk DB, SG berbasis referensi, tanpa port 22, Session Manager, TLS dengan verifikasi sertifikat, user non-root, rahasia di luar Git, validasi input, header keamanan |
 | Reliability | systemd auto-restart dan auto-start, data di RDS terpisah dari compute, backup otomatis RDS, aplikasi tahan DB down |
 | Performance efficiency | Pool koneksi, instance burstable sesuai beban |
 | Cost optimization | Tanpa NAT gateway, Single-AZ, instance terkecil, autoscaling storage mati, cleanup setelah pengujian |
@@ -124,6 +127,7 @@ Dokumen ini menjelaskan alasan pemilihan setiap komponen, alternatif yang dipert
 | RDS Single-AZ | Multi-AZ untuk failover otomatis |
 | Password di file server, rotasi manual | Secrets Manager dengan rotasi otomatis |
 | Tanpa enkripsi at rest | Aktifkan enkripsi KMS di akun non-sandbox |
+| TLS belum dipaksa di sisi server | Parameter group dengan `require_secure_transport = 1` |
 | API tanpa autentikasi | API key atau JWT, plus rate limiting |
 | Node.js 18 dari repo default Amazon Linux 2023 | Pindah ke paket `nodejs22` (sudah diuji di CI) |
 | Monitoring manual | CloudWatch Agent untuk log, alarm CPU dan status check |

@@ -39,16 +39,22 @@ Alasan desain dan trade-off: [docs/architecture-decisions.md](docs/architecture-
 | Layanan | Resource | Konfigurasi | Fungsi |
 | --- | --- | --- | --- |
 | Amazon VPC | `inventory-vpc` | 10.0.0.0/16, 2 AZ, 2 subnet public + 2 private, internet gateway, tanpa NAT gateway | Isolasi jaringan |
-| Amazon EC2 | `inventory-api-server` | t3.micro, Amazon Linux 2023, EBS gp2 8 GiB, subnet public, tanpa key pair | Server aplikasi |
-| Amazon RDS for MySQL | `inventory-db` | MySQL 8.4, db.t4g.micro, 20 GiB gp2, Single-AZ, Public access No, backup otomatis 1 hari | Database |
+| Amazon EC2 | `inventory-api-server` | t3.micro, Amazon Linux 2023, EBS gp2 8 GiB, subnet public, tanpa key pair, IMDSv2 wajib | Server aplikasi |
+| Amazon RDS for MySQL | `inventory-db` | MySQL 8.4.13, db.t4g.micro, 20 GiB gp2, Single-AZ, Public access No, backup otomatis 1 hari, parameter group default | Database |
 | RDS DB subnet group | `inventory-db-subnet-group` | 2 subnet private (1a, 1b) | Penempatan RDS di subnet private |
-| RDS parameter group | `inventory-mysql84-tls` | `require_secure_transport = 1` | Wajib TLS |
 | Security group | `inventory-ec2-sg` | Inbound TCP 3000 dari 0.0.0.0/0 (tanpa port 22) | Firewall EC2 |
 | Security group | `inventory-rds-sg` | Inbound TCP 3306 hanya dari `inventory-ec2-sg` | Firewall RDS |
-| IAM | `LabInstanceProfile` (role `LabRole`) | Bawaan AWS Academy | Izin Session Manager untuk EC2 |
-| AWS Systems Manager | Session Manager | Akses shell lewat browser | Admin tanpa SSH |
+| IAM | `LabInstanceProfile` (role `LabRole`) | Bawaan AWS Academy | Izin Systems Manager untuk EC2 |
+| AWS Systems Manager | Session Manager, Run Command | Shell lewat browser, perintah setup dan uji dari laptop | Admin tanpa SSH |
 
-Lingkungan: AWS Academy Cloud Foundations Sandbox, region us-east-1.
+Lingkungan: AWS Academy Cloud Foundations Sandbox, region us-east-1. Resource dibuat dengan [`scripts/aws-provision.sh`](scripts/aws-provision.sh) pada 9 Des 2026 dan sudah dihapus setelah pengujian.
+
+Endpoint saat pengujian (sekarang tidak aktif):
+
+| Komponen | Endpoint |
+| --- | --- |
+| API | `http://54.221.79.53:3000` |
+| RDS (hanya dari dalam VPC) | `inventory-db.cfjjotatimb1.us-east-1.rds.amazonaws.com:3306`, resolve ke IP privat 10.0.133.243 |
 
 ## Endpoint API
 
@@ -104,6 +110,8 @@ package.json, package-lock.json  Dependensi (express, mysql2, dotenv)
 schema.sql                    Skema database
 .env.example                  Contoh konfigurasi untuk development lokal
 deploy/inventory-api.service  Unit systemd (auto-restart, hardening)
+scripts/aws-provision.sh      Buat seluruh infrastruktur dengan AWS CLI
+scripts/aws-cleanup.sh        Hapus seluruh infrastruktur dengan AWS CLI
 scripts/setup-ec2.sh          Setup otomatis di EC2
 scripts/test-*.sh             Skrip pengujian
 scripts/db-query.sh           Query langsung ke RDS dari EC2
@@ -113,16 +121,28 @@ docs/                         Diagram, panduan deploy, pengujian, keputusan arsi
 
 ## Deployment
 
-Panduan lengkap langkah demi langkah: **[docs/deployment-guide.md](docs/deployment-guide.md)**. Ringkasannya:
+Panduan lengkap langkah demi langkah: **[docs/deployment-guide.md](docs/deployment-guide.md)**.
+
+### Cara cepat: AWS CLI (yang dipakai untuk deployment akhir)
+
+Dari Git Bash di laptop, dengan kredensial AWS Academy sudah dipasang di `~/.aws/credentials`:
+
+```bash
+DB_PASSWORD_FILE=~/rahasia/db-password bash scripts/aws-provision.sh
+```
+
+Skrip membuat VPC, 2 security group, DB subnet group, RDS, dan EC2, menunggu semuanya siap, lalu menjalankan `setup-ec2.sh` di EC2 lewat SSM Run Command. Password RDS dibuat acak di file yang ditunjuk `DB_PASSWORD_FILE` (di luar repo) dan tidak pernah dicetak. Selesai dalam sekitar 10 menit, diakhiri URL `/health`.
+
+### Lewat Console
 
 1. **VPC** `inventory-vpc` dengan wizard "VPC and more": 2 AZ, 2 subnet public, 2 private, NAT gateway None.
 2. **Security group** `inventory-ec2-sg` (inbound 3000) dan `inventory-rds-sg` (inbound 3306 dari `inventory-ec2-sg`).
 3. **DB subnet group** `inventory-db-subnet-group` berisi 2 subnet private.
-4. **Parameter group** `inventory-mysql84-tls` (family mysql8.4), set `require_secure_transport = 1`.
+4. **(Opsional, di luar sandbox)** parameter group family mysql8.4 dengan `require_secure_transport = 1`. Sandbox menolak perubahan parameter group, jadi deployment akhir memakai parameter group default.
 5. **RDS** `inventory-db`:
    - MySQL 8.4, db.t4g.micro, 20 GiB gp2, Single-AZ, Public access No
    - Initial DB `inventorydb`, password auto-generate
-   - Parameter group di atas, tanpa enkripsi
+   - Tanpa enkripsi at rest (KMS tidak tersedia)
 6. **EC2** `inventory-api-server`:
    - t3.micro, Amazon Linux 2023, 8 GiB gp2, tanpa key pair
    - Subnet public1, auto-assign public IP, `LabInstanceProfile`
@@ -137,11 +157,17 @@ Panduan lengkap langkah demi langkah: **[docs/deployment-guide.md](docs/deployme
 
 ## Cleanup
 
-Lakukan setelah bukti dan video selesai. Urutan ini menghindari error dependensi:
+Lakukan setelah bukti dan video selesai. Cara cepat:
+
+```bash
+STATE_FILE=~/rahasia/.aws-state bash scripts/aws-cleanup.sh
+```
+
+Skrip mencari resource lewat nama dan tag, menghapusnya dengan urutan di bawah, lalu mencetak verifikasi bahwa semuanya sudah hilang. Urutan manual lewat Console (menghindari error dependensi):
 
 1. EC2 → Terminate `inventory-api-server`.
 2. RDS → Delete `inventory-db` (tanpa final snapshot, tanpa retain automated backups). Tunggu sampai terhapus.
-3. RDS → hapus subnet group `inventory-db-subnet-group` dan parameter group `inventory-mysql84-tls`.
+3. RDS → hapus subnet group `inventory-db-subnet-group` (dan parameter group kustom, kalau dibuat).
 4. EC2 → Security Groups → hapus `inventory-rds-sg`, lalu `inventory-ec2-sg`.
 5. VPC → Delete `inventory-vpc` (subnet, route table, internet gateway ikut terhapus).
 6. Cek ulang EC2 (instances, volumes, Elastic IP), RDS (databases, snapshots), dan VPC kosong, lalu End lab.
@@ -166,10 +192,11 @@ Rencana, langkah, dan hasil lengkap: **[docs/testing.md](docs/testing.md)**. Buk
   - RDS di subnet private tanpa route ke internet, Public access No, tanpa NAT gateway.
   - Port 3306 hanya terbuka untuk security group EC2.
   - EC2 hanya membuka port 3000. Tidak ada port 22, akses admin lewat Session Manager, dan instance tanpa key pair.
-- **Enkripsi:** koneksi aplikasi ke RDS wajib TLS (`require_secure_transport = 1`) dengan verifikasi sertifikat CA RDS. Ini pengganti enkripsi at rest yang tidak tersedia di sandbox.
+- **Enkripsi:** aplikasi selalu konek ke RDS lewat TLS (terukur TLS 1.3) dengan verifikasi sertifikat CA RDS (`rejectUnauthorized: true`). Ini pengganti enkripsi at rest yang tidak tersedia di sandbox. Server RDS belum memaksa TLS untuk semua klien (`require_secure_transport = 0`) karena sandbox menolak perubahan parameter group.
 - **Kredensial:**
-  - Password RDS di-generate AWS dan hanya disimpan di `/etc/inventory-api/inventory-api.env` (root, `chmod 600`).
+  - Password RDS dibuat acak (24 karakter) dan di EC2 hanya disimpan di `/etc/inventory-api/inventory-api.env` (root, `chmod 600`).
   - Tidak ada di kode, dokumen, atau riwayat Git. `.env` dan `*.pem` ada di `.gitignore`.
+  - Catatan: dengan `aws-provision.sh`, password dikirim ke EC2 sebagai parameter SSM Run Command, sehingga ikut tersimpan di riwayat Run Command akun lab. Di akun produksi, password sebaiknya diambil EC2 sendiri dari Secrets Manager.
 - **Proses:** aplikasi berjalan sebagai user sistem `inventory` tanpa shell, kode read-only, dengan sandbox systemd (`NoNewPrivileges`, `ProtectSystem=strict`, `ProtectHome`, dll.).
 - **Aplikasi:**
   - Validasi input di semua endpoint dan query berparameter (aman dari SQL injection).
@@ -182,10 +209,11 @@ Rencana, langkah, dan hasil lengkap: **[docs/testing.md](docs/testing.md)**. Buk
 | Rencana awal | Yang dipakai | Alasan |
 | --- | --- | --- |
 | EBS gp3 | gp2 | gp3 tidak tersedia di sandbox |
-| Enkripsi RDS at rest | Dimatikan, diganti TLS wajib in-transit | Sandbox tidak memberi akses KMS |
+| Enkripsi RDS at rest | Dimatikan, diganti TLS in-transit dengan verifikasi sertifikat | Sandbox tidak memberi akses KMS |
+| Parameter group `require_secure_transport = 1` | Parameter group default (nilai 0), TLS dipaksa dari sisi aplikasi | Sandbox menolak perubahan parameter group |
 | db.t3.micro | db.t4g.micro | Kelas instance yang diizinkan sandbox |
 | SSH ke EC2 | Session Manager, port 22 ditutup | Akses admin lewat Systems Manager |
-| Secrets Manager | File env root-only di EC2 | Bergantung pada KMS dan izin IAM yang dibatasi |
+| Secrets Manager | File env root-only di EC2, password dikirim lewat SSM Run Command | Akses Secrets Manager ditolak di sandbox |
 | Resource permanen | Resource sementara | Resource terhapus otomatis saat session berakhir |
 
 ## Development lokal
