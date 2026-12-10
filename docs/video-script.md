@@ -1,6 +1,6 @@
 # Naskah Video Demo
 
-Video: `544958_RazaqiAlkautsar_demo.mp4` (3 menit 36 detik, 1080p), dilampirkan di paket pengumpulan. Video disusun dari rekaman Session Manager, screenshot AWS Console, dan log asli pengujian 9 Des 2026, dengan subtitle di bagian bawah. Subtitle yang sama tersedia sebagai file `.srt`.
+Video: `544958_RazaqiAlkautsar_demo.mp4` (4 menit, 1080p), dilampirkan di paket pengumpulan. Video disusun dari rekaman Session Manager, screenshot AWS Console, dan log asli pengujian 9 Des 2026, dengan subtitle di bagian bawah. Subtitle yang sama tersedia sebagai file `.srt`.
 
 Narasi direkam dengan suara sendiri, membaca subtitle di bawah ini sambil video diputar.
 
@@ -14,7 +14,9 @@ Narasi direkam dengan suara sendiri, membaca subtitle di bawah ini sambil video 
 | 1:22 | Session Manager: service systemd, `/health`, CRUD dan validasi dengan curl |
 | 2:07 | Uji otomatis: fungsional 20/20, keamanan 15/15, TLS |
 | 2:38 | Uji failure: kill proses, reboot RDS, reboot EC2, rule SG dihapus |
-| 3:20 | Data tetap ada, cleanup, penutup |
+| 3:20 | Data tetap ada |
+| 3:28 | Desain dan trade-off |
+| 3:52 | Penutup dan cleanup |
 
 ## Pembuka (dibacakan di kartu judul)
 
@@ -63,8 +65,12 @@ Narasi direkam dengan suara sendiri, membaca subtitle di bawah ini sambil video 
 | 3:12 | Aplikasi gagal konek, systemd terus mencoba ulang. |
 | 3:16 | Setelah rule dikembalikan, API pulih dalam 6 detik. |
 | 3:20 | Data uji id 2 masih ada setelah restart service, reboot RDS, dan reboot EC2. |
-| 3:28 | Setelah demo, semua resource dihapus sesuai langkah cleanup di README. |
+| 3:28 | EC2 memberi kontrol penuh atas server, RDS mengurus backup dan patch database. |
+| 3:34 | Tanpa NAT gateway dan tanpa SSH: biaya lebih rendah dan celah serangan lebih kecil. |
+| 3:40 | Single-AZ dan satu EC2 menekan biaya, tapi ada downtime singkat saat reboot. |
+| 3:45 | Untuk produksi: ALB dengan HTTPS, Auto Scaling di 2 AZ, RDS Multi-AZ, Secrets Manager. |
+| 3:52 | Setelah demo, semua resource dihapus sesuai langkah cleanup di README. |
 
-## Penutup
+## Penutup (setelah subtitle terakhir)
 
-> Trade-off utamanya: Single-AZ dan satu EC2 tanpa load balancer untuk menekan biaya, sekitar 26 dolar per bulan kalau jalan terus. Konsekuensinya ada downtime singkat saat database reboot. Untuk produksi, langkah berikutnya adalah ALB dengan HTTPS, Auto Scaling di 2 AZ, RDS Multi-AZ, dan Secrets Manager. Terima kasih.
+> Terima kasih.
