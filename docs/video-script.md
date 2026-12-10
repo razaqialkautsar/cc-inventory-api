@@ -2,7 +2,7 @@
 
 Video: `544958_RazaqiAlkautsar_demo.mp4` (4 menit, 1080p), dilampirkan di paket pengumpulan. Video disusun dari rekaman Session Manager, screenshot AWS Console, dan log asli pengujian 9 Des 2026, dengan subtitle di bagian bawah. Subtitle yang sama tersedia sebagai file `.srt`.
 
-Narasi direkam dengan suara sendiri lalu dipotong per kalimat dan diselaraskan dengan subtitle. Bagian desain dan trade-off belum ada narasinya, jadi hanya tampil sebagai teks dan subtitle.
+Narasi direkam dengan suara sendiri lalu dipotong per kalimat dan diselaraskan dengan subtitle. Kalimat bagian desain dan trade-off direkam terpisah.
 
 ## Alur
 
@@ -16,7 +16,7 @@ Narasi direkam dengan suara sendiri lalu dipotong per kalimat dan diselaraskan d
 | 2:39 | Uji failure: kill proses, reboot RDS, reboot EC2, rule SG dihapus |
 | 3:24 | Data tetap ada |
 | 3:32 | Desain dan trade-off |
-| 3:56 | Penutup dan cleanup |
+| 3:55 | Penutup dan cleanup |
 
 ## Narasi per subtitle
 
@@ -62,7 +62,7 @@ Narasi direkam dengan suara sendiri lalu dipotong per kalimat dan diselaraskan d
 | 3:20 | Setelah rule dikembalikan, API pulih dalam 6 detik. |
 | 3:24 | Data uji id 2 masih ada setelah restart service, reboot RDS, dan reboot EC2. |
 | 3:32 | EC2 memberi kontrol penuh atas server, RDS mengurus backup dan patch database. |
-| 3:38 | Tanpa NAT gateway dan tanpa SSH: biaya lebih rendah dan celah serangan lebih kecil. |
-| 3:44 | Single-AZ dan satu EC2 menekan biaya, tapi ada downtime singkat saat reboot. |
-| 3:50 | Untuk produksi: ALB dengan HTTPS, Auto Scaling di 2 AZ, RDS Multi-AZ, Secrets Manager. |
-| 3:56 | Setelah demo, semua resource dihapus. |
+| 3:37 | Tanpa NAT gateway dan tanpa SSH: biaya lebih rendah dan celah serangan lebih kecil. |
+| 3:42 | Single-AZ dan satu EC2 menekan biaya, tapi ada downtime singkat saat reboot. |
+| 3:47 | Untuk produksi: ALB dengan HTTPS, Auto Scaling di 2 AZ, RDS Multi-AZ, Secrets Manager. |
+| 3:55 | Setelah demo, semua resource dihapus. |
